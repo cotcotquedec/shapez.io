@@ -6,7 +6,11 @@ EXPOSE 3001 3005
 
 WORKDIR /shapez.io
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Debian bullseye is end-of-life: its packages were removed from deb.debian.org (the
+# security pool first, which made apt-get fail with 404s) and only archive.debian.org
+# still serves them.
+RUN sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list \
+    && apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg default-jre \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* 
