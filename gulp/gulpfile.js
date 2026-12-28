@@ -236,7 +236,9 @@ gulp.task(
 
 // Pre-builds the heavy assets (atlas + sounds) once, e.g. at docker image build time.
 // Produces res_built/ so that build.prepare.dev.fast can reuse it instead of rebuilding.
-gulp.task("build.assets.docker", gulp.series("imgres.buildAtlas", "imgres.atlasToJson", "sounds.sfx"));
+// sounds.buildall encodes both the music and the sfx sprite: build.prepare.dev.fast only
+// copies res_built/sounds, so anything not encoded here is missing at runtime.
+gulp.task("build.assets.docker", gulp.series("imgres.buildAtlas", "imgres.atlasToJson", "sounds.buildall"));
 
 // Like build.prepare.dev but skips the expensive cold-build steps (cleanup, atlas packing,
 // sound encoding), reusing a pre-built res_built/. Only does the cheap copy/compile steps.
